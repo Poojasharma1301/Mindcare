@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food and Exercise Recommendation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw=="
+    crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+    integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+</head>
+
+<body>
+  <!-- Navbar Starts -->
+  <!-- <section id="nav-bar"> -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light"
+    style="display: flex; justify-content: center;"
+  >
+    <a class="navbar-brand font-weight-bold" href="#" style="color:rgb(255, 255, 255);">Food and Exercise Recommendation</a>
+  </nav>
+  <!--form starts-->
+  <form action="{{ url_for('predict')}}" method="post" class="needs-validation" novalidate>
+    <h1>Enter the Information Below </h1>
+
+    <div class="contentform"
+    style="display: flex;
+    flex-direction: column;
+    "
+    >
+    <div>
+        <div class="form-group">
+
+            <label name="age" required="required" for="validationCustom07"> Select Age</label>
+            <input type="text" class="form-control" id="validationCustom07" name="age" placeholder="Enter your age here" required="required">
+  
+            <div class="invalid-feedback">
+              Please Enter Your age !
+            </div>
+          </div>
+
+        <div class="form-group">
+            <label for="validationCustom01" class="form-label">Select Gender:</label><br>
+            <select class="form-select" name="gender" id="validationCustom01" required="required"
+              aria-label="Default select example">
+              <option selected disabled value="">--select-Gender--</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <div class="validation"></div>
+            </select>
+            <div class="invalid-feedback">
+              Please Enter Gender
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label for="validationCustom02" class="form-label">Select Depression</label>
+            <select class="form-select" name="Depression" id="validationCustom02" required="required"
+              aria-label="Default select example">
+              <option selected disabled value="">--select Your Depression Value--</option>
+              <option value="Mild_Depression">Mild Depression</option>
+            <option value="Minimal_Depression">Minimal Depression</option>
+            <option value="Moderate_Depression">Moderate Depression</option>
+            <option value="Moderately_Severe_Depression">Moderately Severe Depression</option>
+            <option value="Severe_Depression">Severe Depression</option>
+  
+            </select>
+            <div class="invalid-feedback">
+              Please Select Your Stream
+            </div>
+          </div>
+  
+      
+    </div>
+      <div style="display: flex;
+      width: 100%;
+      justify-content: center;
+      ">
+        
+       <button type="submit " class="btn btn-lg btn-info text-center"
+          style="box-shadow: 0 4px 15px 0 rgb(28, 112, 157); background-image: linear-gradient(to right, rgb(28, 112, 157), #6f7c94, #b3bdc0, #5c6f8b); text-align: center;">Get your Recommendation</button> 
+        <!--<button type="submit" class="btn btn-lg btn-info" >Click
+          and Predict Placed or not?</button>-->
+      </div>
+      
+  </form>
+  <!--Form Ends-->
+  <br>
+  {% if prediction %}
+        <h2>Recommendation:</h2>
+        <p>{{ prediction }}</p>
+    {% endif %}
+  <!-- <h3 class="alert  text-center" role="alert" style="color: #030303;">{{ prediction_text }}<h3>
+      </div> -->
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: sans-serif;
+          background-image: url(https://png.pngtree.com/thumb_back/fh260/background/20201023/pngtree-technological-background-vector-illustration-matrix-binary-computer-code-image_432632.jpg) !important;
+          background-repeat: no-repeat !important;
+          background-size: 100% 100% !important;
+        }
+
+        #nav-bar {
+          position: sticky;
+          top: 0;
+          z-index: 10;
+        }
+
+        .navbar {
+          background: rgb(31, 32, 36) !important;
+
+        }
+
+        .navbar-nav li {
+          padding: 0 10px;
+        }
+
+        .navbar-toggler {
+          outline: none !important;
+        }
+
+        body {
+          margin: auto;
+
+          font-family: 'Open Sans', sans-serif;
+        }
+
+        form h1 {
+          font-size: 18px;
+          background: rgb(28, 112, 157) none repeat scroll 0% 0%;
+          color: rgb(9, 9, 14);
+          padding: 22px 25px;
+          border-radius: 5px 5px 0px 0px;
+          margin: auto;
+          text-shadow: none;
+          text-align: center
+        }
+
+        form {
+          border-radius: 5px;
+          max-width: 700px;
+          width: 100%;
+          margin: 5% auto;
+          background-color: #f1ebeb;
+          overflow: hidden;
+
+        }
+
+        p span {
+          color: #F00;
+        }
+
+
+        p {
+          margin: 0px;
+          font-weight: 500;
+          line-height: 2;
+          color: #333;
+        }
+
+        h1 {
+          text-align: center;
+          color: #666;
+          text-shadow: 1px 1px 0px #FFF;
+          margin: 50px 0px 0px 0px
+        }
+
+        input {
+          border-radius: 0px 5px 5px 0px;
+          border: 1px solid #eee;
+          margin-bottom: 15px;
+          width: 75%;
+          height: 40px;
+          float: left;
+          padding: 0px 15px;
+        }
+
+        a {
+          text-decoration: inherit
+        }
+
+        textarea {
+          border-radius: 0px 3px 3px 0px;
+          border: 1px solid #EEE;
+          margin: 0;
+          width: 75%;
+          height: 130px;
+          float: left;
+          padding: 0px 15px;
+        }
+
+        .form-group {
+          overflow: hidden;
+          clear: both;
+        }
+
+
+
+        i {
+          color: #555;
+        }
+
+        .contentform {
+          padding: 40px 30px;
+        }
+
+        .leftcontact {
+          width: 50%;
+          float: left;
+          border-right: 1px dotted #CCC;
+          box-sizing: border-box;
+          padding: 0px 15px 0px 0px;
+        }
+
+        .rightcontact {
+          width: 50%;
+          float: right;
+          box-sizing: border-box;
+          padding: 0px 0px 0px 15px;
+        }
+
+        .validation {
+          display: none;
+          margin: 0 0 10px;
+          font-weight: 400;
+          font-size: 13px;
+          color: #DE5959;
+        }
+      </style>
+      <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+      <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
+        integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
+        crossorigin="anonymous"></script>
+
+
+      <script>(function () {
+          'use strict'
+
+          // Fetch all the forms we want to apply custom Bootstrap validation styles to
+          var forms = document.querySelectorAll('.needs-validation')
+
+          // Loop over them and prevent submission
+          Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+              form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                  event.preventDefault()
+                  event.stopPropagation()
+                }
+
+                form.classList.add('was-validated')
+              }, false)
+            })
+        })()</script>
+</body>
+
+</html>
